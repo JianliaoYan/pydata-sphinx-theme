@@ -77,9 +77,9 @@ def profile_docs(output: str = "profile.svg", n_extra_pages: int = 50) -> None:
                 "--",
                 "sphinx-build",
                 target_path,
-                f" {output_site_path}/_build",
+                output_site_path,
             ],
-            capture_output=True,
+            check=True,
         )
 
     print("py-spy profiler output at this file:", output)

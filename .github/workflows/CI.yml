@@ -187,11 +187,10 @@ jobs:
       - name: "Run profiling with py-spy 🕵️‍♂️"
         # profiling needs to be run as sudo
         run: python -m tox run -e py313-profile-docs -- -o docbuild_profile.svg
-        continue-on-error: true
 
       - name: "Upload profiling data to GH artifacts 📤"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: profile-results
           path: docbuild_profile.svg
-          if-no-files-found: ignore
+          if-no-files-found: error
